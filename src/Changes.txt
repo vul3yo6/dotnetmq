@@ -1,0 +1,6 @@
+﻿
+2025/08/25
+	(1) add x64 version of System.Data.SQLite.dll
+	(2) compile the x64 version to the directory "binaries"
+2011/09/05 v0.9.0.0 - Halil İbrahim KALKAN
+	First release.
