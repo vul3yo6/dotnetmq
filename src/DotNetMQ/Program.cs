@@ -14,10 +14,10 @@ namespace DotNetMQ
         static void Main()
         {
             ServiceBase[] ServicesToRun;
-            ServicesToRun = new ServiceBase[] 
-			{ 
-				new DotNetMqService() 
-			};
+            ServicesToRun = new ServiceBase[]
+            {
+                new DotNetMqService()
+            };
             ServiceBase.Run(ServicesToRun);
         }
     }

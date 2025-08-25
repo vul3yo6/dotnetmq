@@ -70,13 +70,29 @@ namespace MDS
         public static byte[] SerializeObject(object obj)
         {
             var memoryStream = new MemoryStream();
+#if NETCOREAPP || NET8_0
+            /*
+             * ref: 
+             * https://learn.microsoft.com/en-us/dotnet/fundamentals/syslib-diagnostics/syslib0011
+             * https://learn.microsoft.com/en-us/dotnet/standard/serialization/binaryformatter-security-guide
+             */
+            // Code specific to .NET 8
+            System.Text.Json.JsonSerializer.Serialize(memoryStream, obj);
+#else
             new BinaryFormatter().Serialize(memoryStream, obj);
+#endif
             return memoryStream.ToArray();
         }
 
         public static object DeserializeObject(byte[] bytesOfObject)
         {
+#if NETCOREAPP || NET8_0
+            // Code specific to .NET 8
+            return System.Text.Json.JsonSerializer.Deserialize<object>(new MemoryStream(bytesOfObject) { Position = 0 })
+                ?? throw new System.Text.Json.JsonException($"Deserialize error, bytes: [{string.Join(",", bytesOfObject)}]");
+#else
             return new BinaryFormatter().Deserialize(new MemoryStream(bytesOfObject) { Position = 0 });
+#endif
         }
 
         /// <summary>
