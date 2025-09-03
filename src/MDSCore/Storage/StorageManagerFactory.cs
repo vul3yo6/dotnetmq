@@ -2,6 +2,7 @@
 using MDS.Storage.MemoryStorage;
 using MDS.Storage.MsSqlStorage;
 using MDS.Storage.MySqlStorage;
+using MDS.Storage.PgSqlStorage;
 using MDS.Storage.SQLiteStorage;
 using MDS.Settings;
 
@@ -36,6 +37,10 @@ namespace MDS.Storage
             else if (storageType.Equals("SQLite", StringComparison.OrdinalIgnoreCase))
             {
                 storageManager = new SqliteStorageManager();
+            }
+            else if (storageType.Equals("PostgreSQL", StringComparison.OrdinalIgnoreCase))
+            {
+                storageManager = new PgSqlStorageManager { ConnectionString = settings["ConnectionString"] };
             }
             else //Default storage manager
             {
