@@ -101,6 +101,9 @@
       <SpecificVersion>False</SpecificVersion>
       <HintPath>..\Dependencies\Libraries\MySql.Data.dll</HintPath>
     </Reference>
+    <Reference Include="Npgsql">
+      <HintPath>..\Dependencies\Libraries\Npgsql.dll</HintPath>
+    </Reference>
     <Reference Include="System">
       <HintPath>..\..\..\..\..\..\..\Windows\Microsoft.NET\Framework64\v2.0.50727\System.dll</HintPath>
     </Reference>
@@ -183,6 +186,7 @@
     <Compile Include="Storage\MsSqlStorage\MsSqlStorageManager.cs" />
     <Compile Include="Storage\MySqlStorage\MySqlNetStorageManager.cs" />
     <Compile Include="Storage\MySqlStorage\MySqlODBCStorageManager.cs" />
+    <Compile Include="Storage\PgSqlStorage\PgSqlStorageManager.cs" />
     <Compile Include="Storage\StorageManagerFactory.cs" />
     <Compile Include="Storage\TableRecord.cs" />
     <Compile Include="Storage\SQLiteStorage\SQLiteStorageManager.cs" />
