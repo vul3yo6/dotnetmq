@@ -222,10 +222,6 @@
     </Compile>
   </ItemGroup>
   <ItemGroup>
-    <Content Include="Changes.txt" />
-    <Content Include="Liscense.txt" />
-  </ItemGroup>
-  <ItemGroup>
     <ProjectReference Include="..\MDSCommonLib\MDSCommonLib.csproj">
       <Project>{055149D1-A267-4E2E-B8AE-EA7848A45701}</Project>
       <Name>MDSCommonLib</Name>

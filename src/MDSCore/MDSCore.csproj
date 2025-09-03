@@ -200,8 +200,6 @@
     </Compile>
   </ItemGroup>
   <ItemGroup>
-    <Content Include="Changes.txt" />
-    <Content Include="Liscense.txt" />
     <None Include="Web References\MDSAppWebServiceRef\MDSAppService.disco" />
   </ItemGroup>
   <ItemGroup>

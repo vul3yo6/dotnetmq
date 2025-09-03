@@ -1,4 +1,9 @@
 ﻿
+2025/09/03 v0.10.0.0 - Ken Tseng
+	(1) add postgresql storage manager and modify StorageManagerFactory
+	(2) fix references: System.Data.SQLite
+	(3) add build event to projects
+	(4) removed old license and change files
 2025/08/25
 	(1) add x64 version of System.Data.SQLite.dll
 	(2) compile the x64 version to the directory "binaries"

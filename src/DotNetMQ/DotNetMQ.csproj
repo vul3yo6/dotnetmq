@@ -151,7 +151,6 @@
     <Content Include="MDSSettings.xml">
       <CopyToOutputDirectory>Always</CopyToOutputDirectory>
     </Content>
-    <Content Include="Liscense.txt" />
     <Content Include="MDSSettings.design.xml">
       <DependentUpon>MDSSettings.xml</DependentUpon>
       <CopyToOutputDirectory>Always</CopyToOutputDirectory>
