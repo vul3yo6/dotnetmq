@@ -14,7 +14,9 @@ Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "Libraries", "Libraries", "{
 		Dependencies\Libraries\log4net.dll = Dependencies\Libraries\log4net.dll
 		Dependencies\Libraries\log4net.xml = Dependencies\Libraries\log4net.xml
 		Dependencies\Libraries\MySql.Data.dll = Dependencies\Libraries\MySql.Data.dll
+		Dependencies\Libraries\Npgsql.dll = Dependencies\Libraries\Npgsql.dll
 		Dependencies\Libraries\System.Data.SQLite.dll = Dependencies\Libraries\System.Data.SQLite.dll
+		Dependencies\Libraries\System.Data.SQLite.xml = Dependencies\Libraries\System.Data.SQLite.xml
 		Dependencies\Libraries\System.Data.SQLite_x64.dll = Dependencies\Libraries\System.Data.SQLite_x64.dll
 		Dependencies\Libraries\System.Data.SQLite_x86.dll = Dependencies\Libraries\System.Data.SQLite_x86.dll
 	EndProjectSection
@@ -56,6 +58,16 @@ Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "Solution Items", "Solution 
 	ProjectSection(SolutionItems) = preProject
 		..\LICENSE = ..\LICENSE
 		..\README.md = ..\README.md
+	EndProjectSection
+EndProject
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "x64", "x64", "{F88660D9-0C88-4555-B280-97229CBFCE17}"
+	ProjectSection(SolutionItems) = preProject
+		Dependencies\Libraries\x64\SQLite.Interop.dll = Dependencies\Libraries\x64\SQLite.Interop.dll
+	EndProjectSection
+EndProject
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "x86", "x86", "{C171DF15-884C-425F-AD3C-FDB38C3F4068}"
+	ProjectSection(SolutionItems) = preProject
+		Dependencies\Libraries\x86\SQLite.Interop.dll = Dependencies\Libraries\x86\SQLite.Interop.dll
 	EndProjectSection
 EndProject
 Global
@@ -100,6 +112,8 @@ Global
 		{DFDDFE51-1B60-443B-888D-B4ACB3B0D0DB} = {49BF0DB3-6E82-414C-BAAE-03094AF323F3}
 		{B49D18FF-DD77-46A4-880A-F0B9598C6070} = {A5C714B5-FAB7-4934-9761-71E0CE785B8F}
 		{4B4B3551-78B8-4CE2-BD0A-98E8EC496E80} = {9F4A05C3-ADFD-411D-9151-FBA5463C8441}
+		{F88660D9-0C88-4555-B280-97229CBFCE17} = {05F27B70-CF54-4DFF-B6EB-C86D4352ACE1}
+		{C171DF15-884C-425F-AD3C-FDB38C3F4068} = {05F27B70-CF54-4DFF-B6EB-C86D4352ACE1}
 	EndGlobalSection
 	GlobalSection(ExtensibilityGlobals) = postSolution
 		SolutionGuid = {6106A638-E3C7-4AEF-AFD0-188F84E09DCC}
