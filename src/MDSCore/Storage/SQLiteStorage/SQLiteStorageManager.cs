@@ -21,7 +21,7 @@ using System;
 using System.Collections.Generic;
 using System.Data;
 using System.IO;
-using System.Data.SQLite;
+using Microsoft.Data.Sqlite;
 using MDS.Communication.Messages;
 using MDS.Exceptions;
 using MDS.Serialization;
@@ -44,7 +44,7 @@ namespace MDS.Storage.SQLiteStorage
         /// <summary>
         /// Open database connection.
         /// </summary>
-        private SQLiteConnection _connection;
+        private SqliteConnection _connection;
 
         /// <summary>
         /// This object is used to synchronized access to database. One thread in a time.
@@ -60,13 +60,14 @@ namespace MDS.Storage.SQLiteStorage
         /// </summary>
         public SqliteStorageManager()
         {
-            var csb = new SQLiteConnectionStringBuilder
+            var csb = new SqliteConnectionStringBuilder
             {
                 DataSource = Path.Combine(GeneralHelper.GetCurrentDirectory(), @"SqliteDB\MDS.s3db"),
-                Version = 3,
+                //Version = 3,
                 Pooling = true,
-                ReadOnly = false,
-                SyncMode = SynchronizationModes.Off
+                Mode = SqliteOpenMode.ReadWrite,
+                //ReadOnly = false,
+                //SyncMode = SynchronizationModes.Off
             };
             ConnectionString = csb.ConnectionString;
         }
@@ -76,7 +77,7 @@ namespace MDS.Storage.SQLiteStorage
         /// </summary>
         public void Start()
         {
-            _connection = new SQLiteConnection(ConnectionString);
+            _connection = new SqliteConnection(ConnectionString);
             _connection.Open();
         }
 
@@ -102,13 +103,13 @@ namespace MDS.Storage.SQLiteStorage
                 var bytesOfMessage = MDSSerializationHelper.SerializeToByteArray(messageRecord.Message);
                 var id = InsertAndGetLastId(
                     "INSERT INTO messages(MessageId, DestServer, NextServer, DestApplication, MessageData, MessageDataLength, RecordDate) VALUES(@MessageId,@DestServer,@NextServer,@DestApplication,@MessageData,@MessageDataLength,@RecordDate);",
-                    new SQLiteParameter("@MessageId", messageRecord.MessageId),
-                    new SQLiteParameter("@DestServer", messageRecord.DestServer),
-                    new SQLiteParameter("@NextServer", messageRecord.NextServer),
-                    new SQLiteParameter("@DestApplication", messageRecord.DestApplication),
-                    new SQLiteParameter("@MessageData", bytesOfMessage),
-                    new SQLiteParameter("@MessageDataLength", bytesOfMessage.Length),
-                    new SQLiteParameter("@RecordDate", DateTime.Now)
+                    new SqliteParameter("@MessageId", messageRecord.MessageId),
+                    new SqliteParameter("@DestServer", messageRecord.DestServer),
+                    new SqliteParameter("@NextServer", messageRecord.NextServer),
+                    new SqliteParameter("@DestApplication", messageRecord.DestApplication),
+                    new SqliteParameter("@MessageData", bytesOfMessage),
+                    new SqliteParameter("@MessageDataLength", bytesOfMessage.Length),
+                    new SqliteParameter("@RecordDate", DateTime.Now)
                     );
                 messageRecord.Id = id;
                 return id;
@@ -130,10 +131,10 @@ namespace MDS.Storage.SQLiteStorage
             {
                 recordsTable = GetTable(
                     "SELECT * FROM messages WHERE NextServer = @NextServer AND DestApplication = @DestApplication AND Id >= @Id ORDER BY Id ASC Limit @LimitValue",
-                    new SQLiteParameter("@NextServer", nextServer),
-                    new SQLiteParameter("@DestApplication", destApplication),
-                    new SQLiteParameter("@Id", minId),
-                    new SQLiteParameter("@LimitValue", maxCount)
+                    new SqliteParameter("@NextServer", nextServer),
+                    new SqliteParameter("@DestApplication", destApplication),
+                    new SqliteParameter("@Id", minId),
+                    new SqliteParameter("@LimitValue", maxCount)
                     );
             }
 
@@ -169,8 +170,8 @@ namespace MDS.Storage.SQLiteStorage
             {
                 return GetScalarField(
                     "SELECT Id FROM messages WHERE NextServer = @NextServer AND DestApplication = @DestApplication ORDER BY Id DESC Limit 1",
-                    new SQLiteParameter("@NextServer", nextServer),
-                    new SQLiteParameter("@DestApplication", destApplication)
+                    new SqliteParameter("@NextServer", nextServer),
+                    new SqliteParameter("@DestApplication", destApplication)
                     );
             }
         }
@@ -189,9 +190,9 @@ namespace MDS.Storage.SQLiteStorage
             {
                 recordsTable = GetTable(
                     "SELECT * FROM messages WHERE NextServer = @NextServer AND Id >= @Id ORDER BY Id ASC Limit @LimitValue",
-                    new SQLiteParameter("@NextServer", nextServer),
-                    new SQLiteParameter("@Id", minId),
-                    new SQLiteParameter("@LimitValue", maxCount)
+                    new SqliteParameter("@NextServer", nextServer),
+                    new SqliteParameter("@Id", minId),
+                    new SqliteParameter("@LimitValue", maxCount)
                     );
             }
 
@@ -225,7 +226,7 @@ namespace MDS.Storage.SQLiteStorage
             {
                 return GetScalarField(
                     "SELECT Id FROM messages WHERE NextServer = @NextServer ORDER BY Id DESC Limit 1",
-                    new SQLiteParameter("@NextServer", nextServer)
+                    new SqliteParameter("@NextServer", nextServer)
                     );
             }
         }
@@ -241,7 +242,7 @@ namespace MDS.Storage.SQLiteStorage
             {
                 return ExecuteNonQuery(
                     "DELETE FROM messages WHERE Id = @Id",
-                    new SQLiteParameter("@Id", id)
+                    new SqliteParameter("@Id", id)
                     );
             }
         }
@@ -256,8 +257,8 @@ namespace MDS.Storage.SQLiteStorage
         {
             ExecuteNonQuery(
                 "UPDATE messages SET NextServer = @NextServer WHERE DestServer = @DestServer",
-                new SQLiteParameter("@NextServer", nextServer),
-                new SQLiteParameter("@DestServer", destServer)
+                new SqliteParameter("@NextServer", nextServer),
+                new SqliteParameter("@DestServer", destServer)
                 );
         }
 
@@ -271,12 +272,12 @@ namespace MDS.Storage.SQLiteStorage
         /// <param name="query">Query to execute</param>
         /// <param name="parameters">Parameters</param>
         /// <returns>Effected rows count</returns>
-        private int ExecuteNonQuery(string query, params SQLiteParameter[] parameters)
+        private int ExecuteNonQuery(string query, params SqliteParameter[] parameters)
         {
             int result;
             using (var transaction = _connection.BeginTransaction())
             {
-                using (var command = new SQLiteCommand(query, _connection))
+                using (var command = new SqliteCommand(query, _connection))
                 {
                     foreach (var parameter in parameters)
                     {
@@ -298,12 +299,12 @@ namespace MDS.Storage.SQLiteStorage
         /// <param name="query">Insert query to be executed</param>
         /// <param name="parameters">Parameters</param>
         /// <returns>Auto increment column's value of inserted row</returns>
-        private int InsertAndGetLastId(string query, params SQLiteParameter[] parameters)
+        private int InsertAndGetLastId(string query, params SqliteParameter[] parameters)
         {
             var insertedId = 0;
             using (var transaction = _connection.BeginTransaction())
             {
-                using (var command = new SQLiteCommand(query, _connection, transaction))
+                using (var command = new SqliteCommand(query, _connection, transaction))
                 {
                     foreach (var parameter in parameters)
                     {
@@ -314,7 +315,7 @@ namespace MDS.Storage.SQLiteStorage
                 }
 
                 const string queryForLastId = "SELECT last_insert_rowid() AS LastId;";
-                using (var command = new SQLiteCommand(queryForLastId, _connection, transaction))
+                using (var command = new SqliteCommand(queryForLastId, _connection, transaction))
                 {
                     using (var reader = command.ExecuteReader())
                     {
@@ -342,21 +343,38 @@ namespace MDS.Storage.SQLiteStorage
         /// <param name="query">Query to execute</param>
         /// <param name="parameters">Parameters</param>
         /// <returns>Selected table</returns>
-        private DataTable GetTable(string query, params SQLiteParameter[] parameters)
+        private DataTable GetTable(string query, params SqliteParameter[] parameters)
         {
             var table = new DataTable();
-            using (var command = new SQLiteCommand(query, _connection))
+            using (var command = new SqliteCommand(query, _connection))
             {
                 foreach (var parameter in parameters)
                 {
                     command.Parameters.Add(parameter);
                 }
 
-                using (var adapter = new SQLiteDataAdapter(command))
+                //using (var adapter = new SqliteDataAdapter(command))
+                //{
+                //    adapter.Fill(table);
+                //    return table;
+                //}
+
+                /*
+                 * Microsoft.Data.Sqlite: No SqliteDataAdapter
+                 * ref:https://github.com/dotnet/efcore/issues/13838
+                 */
+                using (var reader = command.ExecuteReader())
                 {
-                    adapter.Fill(table);
-                    return table;
+                    do
+                    {
+                        table.BeginLoadData();
+                        table.Load(reader);
+                        table.EndLoadData();
+
+                    } while (!reader.IsClosed && reader.NextResult());
                 }
+
+                return table;
             }
         }
 
@@ -366,9 +384,9 @@ namespace MDS.Storage.SQLiteStorage
         /// <param name="query">Select query</param>
         /// <param name="parameters">Select parameters</param>
         /// <returns>Returns found row as TableRecord object. If there is no row returns null</returns>
-        public TableRecord GetTableRecord(string query, params SQLiteParameter[] parameters)
+        public TableRecord GetTableRecord(string query, params SqliteParameter[] parameters)
         {
-            using (var command = new SQLiteCommand(query, _connection))
+            using (var command = new SqliteCommand(query, _connection))
             {
                 foreach (var parameter in parameters)
                 {
@@ -400,9 +418,9 @@ namespace MDS.Storage.SQLiteStorage
         /// <param name="query">Query to execute</param>
         /// <param name="parameters">Parameters</param>
         /// <returns>Query result or 0</returns>
-        public int GetScalarField(string query, params SQLiteParameter[] parameters)
+        public int GetScalarField(string query, params SqliteParameter[] parameters)
         {
-            using (var command = new SQLiteCommand(query, _connection))
+            using (var command = new SqliteCommand(query, _connection))
             {
                 foreach (var parameter in parameters)
                 {

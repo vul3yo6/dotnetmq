@@ -71,6 +71,8 @@ Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "x86", "x86", "{C171DF15-884
 		Dependencies\Libraries\x86\SQLite.Interop.dll = Dependencies\Libraries\x86\SQLite.Interop.dll
 	EndProjectSection
 EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "MDSGuiLib", "MDSGuiLib\MDSGuiLib.csproj", "{BB655756-22C6-49E2-BB90-C5E3F69CCFE7}"
+EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
 		Debug|Any CPU = Debug|Any CPU
@@ -101,6 +103,10 @@ Global
 		{4B4B3551-78B8-4CE2-BD0A-98E8EC496E80}.Debug|Any CPU.Build.0 = Debug|Any CPU
 		{4B4B3551-78B8-4CE2-BD0A-98E8EC496E80}.Release|Any CPU.ActiveCfg = Release|Any CPU
 		{4B4B3551-78B8-4CE2-BD0A-98E8EC496E80}.Release|Any CPU.Build.0 = Release|Any CPU
+		{BB655756-22C6-49E2-BB90-C5E3F69CCFE7}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{BB655756-22C6-49E2-BB90-C5E3F69CCFE7}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{BB655756-22C6-49E2-BB90-C5E3F69CCFE7}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{BB655756-22C6-49E2-BB90-C5E3F69CCFE7}.Release|Any CPU.Build.0 = Release|Any CPU
 	EndGlobalSection
 	GlobalSection(SolutionProperties) = preSolution
 		HideSolutionNode = FALSE

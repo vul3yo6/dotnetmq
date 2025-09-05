@@ -19,7 +19,7 @@ Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston, MA  02110-1301  USA
 
 using System;
 using System.Collections.Generic;
-using MDS.Communication.WebServiceCommunication;
+//using MDS.Communication.WebServiceCommunication;
 using MDS.Exceptions;
 using MDS.Settings;
 using MDS.Threading;
@@ -111,19 +111,20 @@ namespace MDS.Organization
                 //Create application object
                 var clientApplication = new MDSClientApplication(application.Name);
 
-                foreach (var channel in application.CommunicationChannels)
-                {
-                    switch (channel.CommunicationType)
-                    {
-                        case "WebService":
-                            clientApplication.AddCommunicator(
-                                new WebServiceCommunicator(
-                                    channel.CommunicationSettings["Url"],
-                                    Communication.CommunicationLayer.CreateCommunicatorId()
-                                    ));
-                            break;
-                    }
-                }
+                // 2025-09-05 ken mark, abort WebService
+                //foreach (var channel in application.CommunicationChannels)
+                //{
+                //    switch (channel.CommunicationType)
+                //    {
+                //        case "WebService":
+                //            clientApplication.AddCommunicator(
+                //                new WebServiceCommunicator(
+                //                    channel.CommunicationSettings["Url"],
+                //                    Communication.CommunicationLayer.CreateCommunicatorId()
+                //                    ));
+                //            break;
+                //    }
+                //}
 
                 //Add new application to list
                 Applications.Add(clientApplication.Name, clientApplication);

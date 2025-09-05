@@ -23,7 +23,7 @@ using System.Data;
 using MDS.Communication.Messages;
 using MDS.Exceptions;
 using MDS.Serialization;
-using System.Data.SqlClient;
+using Microsoft.Data.SqlClient;
 
 namespace MDS.Storage.MsSqlStorage
 {
