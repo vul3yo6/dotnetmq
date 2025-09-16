@@ -64,7 +64,7 @@ namespace MDS.Storage.SQLiteStorage
             {
                 DataSource = Path.Combine(GeneralHelper.GetCurrentDirectory(), @"SqliteDB\MDS.s3db"),
                 //Version = 3,
-                Pooling = true,
+                //Pooling = true,
                 Mode = SqliteOpenMode.ReadWrite,
                 //ReadOnly = false,
                 //SyncMode = SynchronizationModes.Off
@@ -277,7 +277,7 @@ namespace MDS.Storage.SQLiteStorage
             int result;
             using (var transaction = _connection.BeginTransaction())
             {
-                using (var command = new SqliteCommand(query, _connection))
+                using (var command = new SqliteCommand(query, _connection, transaction))
                 {
                     foreach (var parameter in parameters)
                     {

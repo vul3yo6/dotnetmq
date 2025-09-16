@@ -105,6 +105,33 @@ namespace MDS
             try
             {
                 directory = (new FileInfo(Assembly.GetExecutingAssembly().Location)).Directory.FullName;
+
+                //// https://learn.microsoft.com/en-us/dotnet/core/deploying/single-file/warnings/il3000
+                //// Avoid accessing Assembly file path when publishing as a single file
+
+                ///*
+                // * App.exe reference MyLib.dll, and MyLib.dll reference MyCore.dll
+                // * 
+                // * App.exe call the method in MyLib.dll
+                // * - GetExecutingAssembly: MyLib.dll
+                // * - GetCallingAssembly: App.exe
+                // * - GetEntryAssembly: App.exe
+                // * 
+                // * MyLib.dll call the method in MyCore.dll
+                // * - GetExecutingAssembly: MyCore.dll
+                // * - GetCallingAssembly: MyLib.dll
+                // * - GetEntryAssembly: App.exe
+                // * 
+                // * Other
+                // * - Environment.CurrentDirectory: current directory path
+                // * - Directory.GetCurrentDirectory: current directory path
+                // * - System.AppContext.BaseDirectory: the base directory path of dll or exe
+                // */
+
+                ////directory = (new FileInfo(Assembly.GetExecutingAssembly().Location)).Directory.FullName;
+                ////directory = (new FileInfo(Assembly.GetCallingAssembly().Location)).Directory.FullName;
+                ////directory = (new FileInfo(Assembly.GetEntryAssembly().Location)).Directory.FullName;
+                //directory = AppContext.BaseDirectory;
             }
             catch (Exception)
             {
