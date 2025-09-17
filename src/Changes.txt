@@ -1,14 +1,15 @@
 ﻿
-2025/09/17
+2025/09/17 v1.0.0.0 (dotnet framework 4.7.2) - Ken Tseng
 	(1) open MDSManager with administrator privileges
 	(2) cancel PreBuildEvent for coping SQLite.Interop.dll
 	(3) compile with AnyCPU (x64), and remove x86 and x64 setting
+	(4) release to binaries
 2025/09/16
 	(1) fix reference error
 	(2) use Microsoft.Data.Sqlite instead of System.Data.SQLite
 2025/09/05
 	(1) upgrade to dotnet framework 4.7.2 from dotnet framework 3.5
-2025/09/03 v0.10.0.0 - Ken Tseng
+2025/09/03 v0.10.0.0 (dotnet framework 3.5) - Ken Tseng
 	(1) add postgresql storage manager and modify StorageManagerFactory
 	(2) fix references: System.Data.SQLite
 	(3) add build event to projects

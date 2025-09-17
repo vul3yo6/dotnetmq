@@ -9,8 +9,8 @@
     <Description>A Complete Message Queue System For .NET</Description>
     <Company>SESTEK A.Ş.</Company>
     <Copyright>Copyright © SESTEK A.Ş. 2010</Copyright>
-    <AssemblyVersion>0.10.0.0</AssemblyVersion>
-    <FileVersion>0.10.0.0</FileVersion>
+    <AssemblyVersion>1.0.0.0</AssemblyVersion>
+    <FileVersion>1.0.0.0</FileVersion>
     <PublishUrl>publish\</PublishUrl>
     <Install>true</Install>
     <InstallFrom>Disk</InstallFrom>
@@ -34,8 +34,6 @@ xcopy /y /d  "$(SolutionDir)Dependencies\Libraries\x64\SQLite.Interop.dll" "$(Pr
     <Company>SESTEK A.Ş.</Company>
     <Product>MDSCore</Product>
     <Copyright>Copyright © SESTEK A.Ş. 2010</Copyright>
-    <AssemblyVersion>0.10.0.0</AssemblyVersion>
-    <FileVersion>0.10.0.0</FileVersion>
     <Platforms>AnyCPU</Platforms>
   </PropertyGroup>
   <PropertyGroup Condition="'$(Configuration)|$(Platform)' == 'Debug|x86'">
@@ -55,18 +53,10 @@ xcopy /y /d  "$(SolutionDir)Dependencies\Libraries\x64\SQLite.Interop.dll" "$(Pr
     <None Remove="Web References\**" />
   </ItemGroup>
   <ItemGroup>
-    <Reference Update="System">
-      <HintPath>..\..\..\..\..\..\..\Windows\Microsoft.NET\Framework64\v2.0.50727\System.dll</HintPath>
-    </Reference>
-    <Reference Update="System.Core">
-      <RequiredTargetFramework>3.5</RequiredTargetFramework>
-    </Reference>
-    <Reference Update="System.Runtime.Serialization">
-      <RequiredTargetFramework>3.0</RequiredTargetFramework>
-    </Reference>
-    <Reference Update="System.Xml.Linq">
-      <RequiredTargetFramework>3.5</RequiredTargetFramework>
-    </Reference>
+    <Reference Update="System" />
+    <Reference Update="System.Core" />
+    <Reference Update="System.Runtime.Serialization" />
+    <Reference Update="System.Xml.Linq" />
     <PackageReference Include="log4net" Version="3.2.0" />
     <PackageReference Include="Microsoft.Data.SqlClient" Version="6.1.1" />
     <PackageReference Include="Microsoft.Data.Sqlite" Version="2.1.0" />
@@ -109,11 +99,4 @@ xcopy /y /d  "$(SolutionDir)Dependencies\Libraries\x64\SQLite.Interop.dll" "$(Pr
       <CachedSettingsPropName>MDSCore_MDSAppWebServiceRef_MDSAppService</CachedSettingsPropName>
     </WebReferenceUrl>
   </ItemGroup> -->
-  <ItemGroup>
-    <BootstrapperPackage Include="Microsoft.Net.Framework.3.5.SP1">
-      <Visible>False</Visible>
-      <ProductName>.NET Framework 3.5 SP1</ProductName>
-      <Install>true</Install>
-    </BootstrapperPackage>
-  </ItemGroup>
 </Project>
