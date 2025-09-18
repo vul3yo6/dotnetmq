@@ -11,38 +11,8 @@
     <Copyright>Copyright © SESTEK A.Ş. 2010</Copyright>
     <AssemblyVersion>1.0.0.0</AssemblyVersion>
     <FileVersion>1.0.0.0</FileVersion>
-    <PublishUrl>publish\</PublishUrl>
-    <Install>true</Install>
-    <InstallFrom>Disk</InstallFrom>
-    <UpdateEnabled>false</UpdateEnabled>
-    <UpdateMode>Foreground</UpdateMode>
-    <UpdateInterval>7</UpdateInterval>
-    <UpdateIntervalUnits>Days</UpdateIntervalUnits>
-    <UpdatePeriodically>false</UpdatePeriodically>
-    <UpdateRequired>false</UpdateRequired>
-    <MapFileExtensions>true</MapFileExtensions>
-    <ApplicationRevision>0</ApplicationRevision>
-    <ApplicationVersion>1.0.0.%2a</ApplicationVersion>
-    <IsWebBootstrapper>false</IsWebBootstrapper>
-    <UseApplicationTrust>false</UseApplicationTrust>
-    <BootstrapperEnabled>true</BootstrapperEnabled>
-    <CodeAnalysisRuleSet>MinimumRecommendedRules.ruleset</CodeAnalysisRuleSet>
     <ImplicitUsings>disable</ImplicitUsings>
-    <PreBuildEvent>xcopy /y /d  "$(SolutionDir)Dependencies\Libraries\x86\SQLite.Interop.dll" "$(ProjectDir)$(OutDir)x86\"
-xcopy /y /d  "$(SolutionDir)Dependencies\Libraries\x64\SQLite.Interop.dll" "$(ProjectDir)$(OutDir)x64\"</PreBuildEvent>
-    <AssemblyTitle>MDSCore</AssemblyTitle>
-    <Company>SESTEK A.Ş.</Company>
-    <Product>MDSCore</Product>
-    <Copyright>Copyright © SESTEK A.Ş. 2010</Copyright>
     <Platforms>AnyCPU</Platforms>
-  </PropertyGroup>
-  <PropertyGroup Condition="'$(Configuration)|$(Platform)' == 'Debug|x86'">
-    <OutputPath>bin\x86\Debug\</OutputPath>
-    <CodeAnalysisRuleSet>MinimumRecommendedRules.ruleset</CodeAnalysisRuleSet>
-  </PropertyGroup>
-  <PropertyGroup Condition="'$(Configuration)|$(Platform)' == 'Release|x86'">
-    <OutputPath>bin\x86\Release\</OutputPath>
-    <CodeAnalysisRuleSet>MinimumRecommendedRules.ruleset</CodeAnalysisRuleSet>
   </PropertyGroup>
   <ItemGroup>
     <Compile Remove="Communication\WebServiceCommunication\**" />
@@ -53,50 +23,14 @@ xcopy /y /d  "$(SolutionDir)Dependencies\Libraries\x64\SQLite.Interop.dll" "$(Pr
     <None Remove="Web References\**" />
   </ItemGroup>
   <ItemGroup>
-    <Reference Update="System" />
-    <Reference Update="System.Core" />
-    <Reference Update="System.Runtime.Serialization" />
-    <Reference Update="System.Xml.Linq" />
     <PackageReference Include="log4net" Version="3.2.0" />
     <PackageReference Include="Microsoft.Data.SqlClient" Version="6.1.1" />
-    <PackageReference Include="Microsoft.Data.Sqlite" Version="2.1.0" />
+    <PackageReference Include="Microsoft.Data.Sqlite" Version="9.0.9" />
     <PackageReference Include="MySql.Data" Version="9.4.0" />
     <PackageReference Include="Npgsql" Version="8.0.7" />
     <PackageReference Include="System.Data.Odbc" Version="9.0.9" />
   </ItemGroup>
   <ItemGroup>
-    <Compile Update="Properties\Settings.Designer.cs">
-      <AutoGen>True</AutoGen>
-      <DesignTimeSharedInput>True</DesignTimeSharedInput>
-      <DependentUpon>Settings.settings</DependentUpon>
-    </Compile>
-  </ItemGroup>
-  <ItemGroup>
-    <None Update="Properties\Settings.settings">
-      <Generator>SettingsSingleFileGenerator</Generator>
-      <LastGenOutput>Settings.Designer.cs</LastGenOutput>
-    </None>
-  </ItemGroup>
-  <ItemGroup>
     <ProjectReference Include="..\MDSCommonLib\MDSCommonLib.csproj" />
   </ItemGroup>
-  <ItemGroup>
-    <WebReferences Include="Web References\" />
-  </ItemGroup>
-  <ItemGroup>
-    <WCFMetadata Include="Service References\" />
-  </ItemGroup>
-  <!-- <ItemGroup>
-    <WebReferenceUrl Include="http://localhost:2111/MDSWebServiceInterface/MDSAppService.asmx">
-      <UrlBehavior>Dynamic</UrlBehavior>
-      <RelPath>Web References\MDSAppWebServiceRef\</RelPath>
-      <UpdateFromURL>http://localhost:2111/MDSWebServiceInterface/MDSAppService.asmx</UpdateFromURL>
-      <ServiceLocationURL>
-      </ServiceLocationURL>
-      <CachedDynamicPropName>
-      </CachedDynamicPropName>
-      <CachedAppSettingsObjectName>Settings</CachedAppSettingsObjectName>
-      <CachedSettingsPropName>MDSCore_MDSAppWebServiceRef_MDSAppService</CachedSettingsPropName>
-    </WebReferenceUrl>
-  </ItemGroup> -->
 </Project>

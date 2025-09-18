@@ -104,7 +104,7 @@ namespace MDS
             string directory;
             try
             {
-                directory = (new FileInfo(Assembly.GetExecutingAssembly().Location)).Directory.FullName;
+                //directory = (new FileInfo(Assembly.GetExecutingAssembly().Location)).Directory.FullName;
 
                 //// https://learn.microsoft.com/en-us/dotnet/core/deploying/single-file/warnings/il3000
                 //// Avoid accessing Assembly file path when publishing as a single file
@@ -131,7 +131,7 @@ namespace MDS
                 ////directory = (new FileInfo(Assembly.GetExecutingAssembly().Location)).Directory.FullName;
                 ////directory = (new FileInfo(Assembly.GetCallingAssembly().Location)).Directory.FullName;
                 ////directory = (new FileInfo(Assembly.GetEntryAssembly().Location)).Directory.FullName;
-                //directory = AppContext.BaseDirectory;
+                directory = AppContext.BaseDirectory;
             }
             catch (Exception)
             {

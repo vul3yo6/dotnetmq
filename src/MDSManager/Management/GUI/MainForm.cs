@@ -154,6 +154,7 @@ namespace MDS.Management.GUI
         {
             try
             {
+                Logger.Info("MDSManager Load");
                 _controller.Connect();
             }
             catch (Exception ex)
@@ -168,6 +169,7 @@ namespace MDS.Management.GUI
         {
             try
             {
+                Logger.Info("MDSManager Closing");
                 _controller.Disconnect();
             }
             catch (Exception ex)

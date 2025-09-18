@@ -28,7 +28,7 @@ using Npgsql;
 namespace MDS.Storage.PgSqlStorage
 {
     /// <summary>
-    /// This class is used to perform database operations on PostgresSQL database engine using PostgresSQL .Net Provider.
+    /// This class is used to perform database operations on PostgreSQL database engine using PostgreSQL .Net Provider.
     /// </summary>
     public class PgSqlStorageManager : IStorageManager
     {
