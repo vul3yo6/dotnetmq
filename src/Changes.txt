@@ -1,9 +1,12 @@
-﻿
+﻿todo:
+	(1) add Git Large File Storage (LFS)
+	(2) binaries/DotNetMQ.exe
+
 2025/09/18
 	(1) modify the project settings
 	(2) modify README.md (Supports PostgreSQL database)
 	(3) release to binaries
-	(4) add Git Large File Storage (LFS)
+	(4) publish binaries/DotNetMQ.exe with single file and Framework-dependent
 2025/09/17
 	(1) upgrade to dotnet core 8.0 from dotnet framework 4.7.2
 	(2) release to binaries
